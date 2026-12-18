@@ -1,182 +1,324 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, ArrowUpRight, Copy, Check, MessageSquare } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Send } from 'lucide-react';
+import { PROFILE, SOCIAL_LINKS } from '../data/portfolio';
+import { SocialIcon } from './SocialIcon';
+
+const TOPICS = [
+  'Venture & Business',
+  'Event & Sponsorship',
+  'Creative & Media',
+  'General Inquiry',
+];
+
+const getNepalTime = () => {
+  try {
+    return new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Kathmandu',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true,
+    }).format(new Date());
+  } catch {
+    return '--:--';
+  }
+};
 
 export const Contact: React.FC = () => {
+  const [nepalTime, setNepalTime] = useState(getNepalTime);
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const [copiedLinkedin, setCopiedLinkedin] = useState(false);
-  const email = 'aadarshneupane13@gmail.com';
-  const linkedinDisplay = 'www.linkedin.com/in/aadarsh-neupane-657705418';
-  const linkedinUrl = 'https://www.linkedin.com/in/aadarsh-neupane-657705418';
 
-  const copyEmailToClipboard = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    navigator.clipboard.writeText(email);
+  const [name, setName] = useState('');
+  const [senderEmail, setSenderEmail] = useState('');
+  const [topic, setTopic] = useState(TOPICS[0]);
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    const timer = setInterval(() => setNepalTime(getNepalTime()), 30000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const copyEmail = () => {
+    navigator.clipboard?.writeText(PROFILE.email);
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2000);
   };
 
-  const copyLinkedinToClipboard = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    navigator.clipboard.writeText(linkedinDisplay);
-    setCopiedLinkedin(true);
-    setTimeout(() => setCopiedLinkedin(false), 2000);
+  const buildMailtoHref = () => {
+    const subject = encodeURIComponent(`[Portfolio · ${topic}] Message from ${name.trim()}`);
+    const body = encodeURIComponent(
+      `Name: ${name.trim()}\nEmail: ${senderEmail.trim()}\nTopic: ${topic}\n\n${message.trim()}`
+    );
+    return `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
   };
 
-  return (
-    <section 
-      id="contact" 
-      className="contact py-16 sm:py-24 px-4 sm:px-6 relative border-t border-zinc-200 dark:border-white/5 bg-zinc-100 dark:bg-[#07090e] transition-colors duration-300 overflow-hidden"
-    >
-      {/* Scroll-revealed radiant light seam at section entry */}
-      <motion.div 
-        initial={{ scaleX: 0, opacity: 0 }}
-        whileInView={{ scaleX: 1, opacity: 1 }}
-        viewport={{ once: false, amount: 0.1 }}
-        transition={{ duration: 0.8, ease: 'easeOut' }}
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-[1px] bg-gradient-to-r from-transparent via-zinc-400/40 dark:via-zinc-600/40 to-transparent pointer-events-none"
-      />
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !senderEmail.trim() || !message.trim()) {
+      setError('Please fill in your name, email address, and message.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(senderEmail.trim())) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+    setError('');
+    setSubmitted(true);
+    window.location.href = buildMailtoHref();
+  };
 
-      <div className="max-w-4xl mx-auto relative z-10 text-center">
-        {/* Section Header with scroll reveal */}
-        <motion.div 
-          initial={{ opacity: 0, y: 35 }}
+  const directChannels = [
+    {
+      name: 'Email' as const,
+      label: 'Email',
+      value: PROFILE.email,
+      href: `mailto:${PROFILE.email}`,
+      external: false,
+    },
+    ...SOCIAL_LINKS.filter((s) => ['LinkedIn', 'Instagram', 'GitHub'].includes(s.name)).map(
+      (s) => ({
+        name: s.name,
+        label: s.label,
+        value: s.handle,
+        href: s.href,
+        external: true,
+      })
+    ),
+  ];
+
+  return (
+    <section
+      id="contact"
+      aria-labelledby="contact-title"
+      className="border-t border-[#27272a]/70 py-20 sm:py-24"
+    >
+      <div className="mx-auto max-w-5xl px-5">
+        {/* Heading */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-10 sm:mb-14"
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-10 max-w-2xl"
         >
-          <div className="inline-flex items-center justify-center p-3 rounded-2xl bg-zinc-200/80 dark:bg-white/5 border border-zinc-300 dark:border-white/10 mb-4 text-zinc-900 dark:text-white shadow-sm">
-            <MessageSquare className="w-7 h-7 sm:w-8 sm:h-8" />
-          </div>
-          <h2 className="poppins-bold text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-zinc-900 dark:text-white mb-2.5 sm:mb-3">
-            CONTACT ME
-          </h2>
-          <p className="font-mono text-xs sm:text-sm uppercase tracking-[0.25em] text-zinc-500 dark:text-zinc-400 font-semibold mb-3">
-            LET'S CONNECT
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-blue-400">
+            Contact
           </p>
-          <p className="poppins-regular text-zinc-600 dark:text-slate-300 text-sm sm:text-base md:text-lg max-w-xl mx-auto px-2">
-            Whether you have an exciting project, venture collaboration, or just want to say hello, my inbox is always open.
+          <h2
+            id="contact-title"
+            className="mt-2 font-display text-2xl font-bold tracking-tight text-[#fafafa] sm:text-4xl"
+          >
+            Have an Idea? Let&apos;s Make It Happen.
+          </h2>
+          <p className="mt-2.5 text-sm leading-relaxed text-[#a1a1aa] sm:text-base">
+            Open to venture discussions, event sponsorships, digital marketing collaborations, and
+            creative projects from Butwal and beyond.
           </p>
         </motion.div>
 
-        {/* Contact Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 max-w-2xl mx-auto text-left">
-          {/* Card 1: Email */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
-            transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            whileHover={{ y: -4, transition: { duration: 0.2 } }}
-            className="glass-card rounded-2xl p-5 sm:p-7 flex flex-col justify-between relative group hover:border-zinc-400 dark:hover:border-white/20"
-          >
-            <div>
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-zinc-200/80 dark:bg-white/5 border border-zinc-300 dark:border-white/10 flex items-center justify-center text-zinc-900 dark:text-white mb-4 sm:mb-5 shadow-sm group-hover:scale-105 transition-transform">
-                <Mail className="w-5 h-5 sm:w-6 sm:h-6" />
-              </div>
-              <span className="font-mono text-[11px] sm:text-xs uppercase tracking-widest text-zinc-500 dark:text-zinc-400 font-semibold block mb-1">
-                Direct Email
-              </span>
-              <a 
-                href={`mailto:${email}`}
-                className="font-semibold text-sm sm:text-base md:text-lg text-zinc-900 dark:text-white hover:underline break-all block mb-4"
-              >
-                {email}
-              </a>
-            </div>
+        {/* Split 1px-bordered Card */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="grid overflow-hidden rounded-2xl border border-[#27272a] bg-[#0f0f13] md:grid-cols-[1fr_1.4fr]"
+        >
+          {/* Left Column: Direct Links + Local Time */}
+          <div className="flex min-w-0 flex-col justify-between border-b border-[#27272a] md:border-b-0 md:border-r">
+            <div className="p-6 sm:p-7">
+              <h3 className="font-display text-lg font-semibold text-[#fafafa]">
+                Direct Channels
+              </h3>
+              <p className="mt-1 text-sm text-[#a1a1aa]">
+                Reach out directly via email or any verified profile.
+              </p>
 
-            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3 pt-3 border-t border-zinc-200 dark:border-white/10">
-              <a 
-                href={`mailto:${email}`}
-                className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-lg bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors shadow-sm active:scale-95 touch-manipulation"
-              >
-                <span>Send Mail</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
+              <ul className="mt-5 space-y-1.5">
+                {directChannels.map((channel) => (
+                  <li key={channel.name}>
+                    <a
+                      href={channel.href}
+                      target={channel.external ? '_blank' : undefined}
+                      rel={channel.external ? 'noopener noreferrer' : undefined}
+                      className="group -mx-2 flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-[#18181b]"
+                    >
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[#27272a] bg-[#09090b] text-[#e4e4e7] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105 group-hover:border-violet-500/40">
+                        <SocialIcon name={channel.name} className="h-4 w-4" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-sm font-medium text-[#fafafa]">
+                          {channel.label}
+                        </span>
+                        <span className="block truncate text-xs text-[#a1a1aa]">
+                          {channel.value}
+                        </span>
+                      </span>
+                      <ArrowUpRight className="h-4 w-4 shrink-0 text-[#71717a] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#fafafa]" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+
               <button
-                onClick={copyEmailToClipboard}
-                title="Copy email to clipboard"
-                className="inline-flex items-center justify-center gap-1.5 text-xs font-medium px-3.5 py-2 rounded-lg bg-zinc-200/80 dark:bg-white/5 hover:bg-zinc-300 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 border border-zinc-300 dark:border-white/10 transition-colors active:scale-95 touch-manipulation"
+                type="button"
+                onClick={copyEmail}
+                className="mt-4 inline-flex items-center gap-2 rounded-lg border border-[#27272a] bg-[#09090b] px-3 py-2 font-mono text-xs text-[#a1a1aa] transition-colors hover:border-white/20 hover:text-[#fafafa]"
               >
                 {copiedEmail ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-zinc-900 dark:text-white" />
-                    <span>Copied!</span>
+                    <Check className="h-3.5 w-3.5 text-[#4ade80]" />
+                    <span>Email copied to clipboard</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="w-3.5 h-3.5" />
-                    <span>Copy</span>
+                    <Copy className="h-3.5 w-3.5" />
+                    <span>Copy email address</span>
                   </>
                 )}
               </button>
             </div>
-          </motion.div>
 
-          {/* Card 2: LinkedIn */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
-            transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            whileHover={{ y: -4, transition: { duration: 0.2 } }}
-            className="glass-card rounded-2xl p-5 sm:p-7 flex flex-col justify-between relative group hover:border-zinc-400 dark:hover:border-white/20"
-          >
-            <div>
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-zinc-200/80 dark:bg-white/5 border border-zinc-300 dark:border-white/10 flex items-center justify-center text-zinc-900 dark:text-white mb-4 sm:mb-5 shadow-sm group-hover:scale-105 transition-transform">
-                <svg className="w-5 h-5 sm:w-6 sm:h-6 fill-current" viewBox="0 0 24 24">
-                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                </svg>
+            <div className="border-t border-[#27272a] p-6 sm:p-7">
+              <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#71717a]">
+                <span className="live-dot h-1.5 w-1.5 rounded-full bg-[#4ade80] text-[#4ade80]" />
+                <span>Right now in {PROFILE.location}</span>
+              </p>
+              <p className="mt-2 font-display text-2xl font-semibold tabular-nums tracking-tight text-[#fafafa]">
+                <time>{nepalTime}</time>{' '}
+                <span className="text-sm font-normal text-[#71717a]">GMT+5:45</span>
+              </p>
+            </div>
+          </div>
+
+          {/* Right Column: Interactive Contact Form */}
+          <div className="min-w-0 p-6 sm:p-8">
+            <h3 className="font-display text-lg font-semibold text-[#fafafa]">
+              Send a Message
+            </h3>
+            <p className="mt-1 text-sm text-[#a1a1aa]">
+              Tell me a bit about what you&apos;re working on or want to explore together.
+            </p>
+
+            <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
+              {/* Topic Pills */}
+              <div>
+                <span className="block font-mono text-[10px] uppercase tracking-wider text-[#71717a]">
+                  Topic
+                </span>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {TOPICS.map((item) => {
+                    const active = topic === item;
+                    return (
+                      <button
+                        key={item}
+                        type="button"
+                        onClick={() => setTopic(item)}
+                        className={`rounded-lg border px-3 py-1.5 text-xs transition-colors ${active
+                          ? 'border-violet-500/50 bg-violet-500/15 font-medium text-[#fafafa]'
+                          : 'border-[#27272a] bg-[#09090b] text-[#a1a1aa] hover:border-white/20 hover:text-[#fafafa]'
+                          }`}
+                      >
+                        {item}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-              <span className="font-mono text-[11px] sm:text-xs uppercase tracking-widest text-zinc-500 dark:text-zinc-400 font-semibold block mb-1">
-                LinkedIn Profile
-              </span>
-              <a 
-                href={linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-xs sm:text-sm md:text-base text-zinc-900 dark:text-white hover:underline break-all block mb-4"
-              >
-                {linkedinDisplay}
-              </a>
-            </div>
 
-            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3 pt-3 border-t border-zinc-200 dark:border-white/10">
-              <a 
-                href={linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-lg bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors shadow-sm active:scale-95 touch-manipulation"
-              >
-                <span>Open Link</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="contact-name"
+                    className="block font-mono text-[10px] uppercase tracking-wider text-[#71717a]"
+                  >
+                    Your Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Your name"
+                    className="mt-1.5 h-11 w-full rounded-xl border border-[#27272a] bg-[#09090b] px-3.5 text-sm text-[#fafafa] placeholder:text-[#52525b] focus:border-violet-500/60 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-email"
+                    className="block font-mono text-[10px] uppercase tracking-wider text-[#71717a]"
+                  >
+                    Your Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    required
+                    value={senderEmail}
+                    onChange={(e) => setSenderEmail(e.target.value)}
+                    placeholder="you@example.com"
+                    className="mt-1.5 h-11 w-full rounded-xl border border-[#27272a] bg-[#09090b] px-3.5 text-sm text-[#fafafa] placeholder:text-[#52525b] focus:border-violet-500/60 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact-message"
+                  className="block font-mono text-[10px] uppercase tracking-wider text-[#71717a]"
+                >
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  rows={4}
+                  required
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Share your idea, event brief, or collaboration inquiry..."
+                  className="mt-1.5 w-full resize-y rounded-xl border border-[#27272a] bg-[#09090b] p-3.5 text-sm text-[#fafafa] placeholder:text-[#52525b] focus:border-violet-500/60 focus:outline-none"
+                />
+              </div>
+
+              {error && (
+                <p role="alert" className="text-xs font-medium text-rose-400">
+                  {error}
+                </p>
+              )}
+
+              {submitted && (
+                <div
+                  role="status"
+                  className="rounded-xl border border-[#4ade80]/30 bg-[#4ade80]/10 p-3 text-xs text-[#d4d4d8]"
+                >
+                  Your email client has been prepared with this message. If it didn&apos;t open
+                  automatically,{' '}
+                  <a
+                    href={buildMailtoHref()}
+                    className="font-semibold text-[#fafafa] underline"
+                  >
+                    click here to compose
+                  </a>{' '}
+                  or email{' '}
+                  <span className="font-mono text-[#fafafa]">{PROFILE.email}</span> directly.
+                </div>
+              )}
+
               <button
-                onClick={copyLinkedinToClipboard}
-                title="Copy LinkedIn URL to clipboard"
-                className="inline-flex items-center justify-center gap-1.5 text-xs font-medium px-3.5 py-2 rounded-lg bg-zinc-200/80 dark:bg-white/5 hover:bg-zinc-300 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 border border-zinc-300 dark:border-white/10 transition-colors active:scale-95 touch-manipulation"
+                type="submit"
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#fafafa] px-5 text-sm font-semibold text-[#09090b] transition-all hover:bg-white active:scale-[0.99] sm:w-auto"
               >
-                {copiedLinkedin ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-zinc-900 dark:text-white" />
-                    <span>Copied!</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5" />
-                    <span>Copy</span>
-                  </>
-                )}
+                <Send className="h-4 w-4" />
+                <span>Send Message</span>
               </button>
-            </div>
-          </motion.div>
-        </div>
+            </form>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
 };
-
-export default Contact;

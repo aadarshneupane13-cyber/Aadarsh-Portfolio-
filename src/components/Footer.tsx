@@ -1,68 +1,170 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { ArrowUp } from 'lucide-react';
+import { NAV_ITEMS, PROFILE, SOCIAL_LINKS } from '../data/portfolio';
 
 export const Footer: React.FC = () => {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const wordmarkRef = useRef<HTMLDivElement>(null);
+  const year = new Date().getFullYear();
+
+  const handleWordmarkMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const el = wordmarkRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty('--x', `${e.clientX - rect.left}px`);
+    el.style.setProperty('--y', `${e.clientY - rect.top}px`);
+  };
+
+  const handleWordmarkLeave = () => {
+    const el = wordmarkRef.current;
+    if (!el) return;
+    el.style.setProperty('--x', '-999px');
+    el.style.setProperty('--y', '-999px');
   };
 
   return (
-    <footer className="w-full border-t border-zinc-200 dark:border-white/5 py-10 sm:py-12 px-4 sm:px-6 bg-zinc-100 dark:bg-[#06080d] text-zinc-600 dark:text-slate-400 text-xs sm:text-sm transition-colors duration-300">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-        {/* Left: Brand / Copyright */}
-        <div className="flex items-center gap-3">
-          <img 
-            src="/images/aadarsh-logo.png" 
-            alt="Aadarsh Neupane" 
-            className="w-8 h-8 rounded-full object-cover ring-1 ring-zinc-300 dark:ring-white/10" 
-          />
-          <p className="poppins-regular text-zinc-600 dark:text-slate-400">
-            © {new Date().getFullYear()} <span className="text-zinc-900 dark:text-white font-medium">Aadarsh Neupane</span>. All rights reserved.
+    <footer className="mt-8 border-t border-[#27272a] bg-[#09090b]">
+      <div className="mx-auto grid max-w-5xl gap-10 px-5 py-14 sm:grid-cols-[1.5fr_1fr_1fr_1fr]">
+        <div>
+          <div className="flex items-center gap-2.5">
+            <span className="grid h-8 w-8 place-items-center rounded-lg border border-[#27272a] bg-[#0f0f13]">
+              <svg
+                viewBox="0 0 32 32"
+                className="h-4 w-4 text-[#fafafa]"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M7 23L13.5 9L20 23M9.5 18.5H17.5"
+                  stroke="currentColor"
+                  strokeWidth="2.1"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M21 23V9L26 23V9"
+                  stroke="#a78bfa"
+                  strokeWidth="2.1"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
+            <span className="font-display text-sm font-semibold tracking-tight text-[#fafafa]">
+              {PROFILE.name}
+            </span>
+          </div>
+          <p className="mt-3 max-w-xs text-sm leading-relaxed text-[#a1a1aa]">
+            Entrepreneur, Co-Founder &amp; CCO at Suvakrio Group, and creative professional in{' '}
+            {PROFILE.location}.
           </p>
         </div>
 
-        {/* Right: Quick actions */}
-        <div className="flex items-center gap-4 sm:gap-6">
-          <div className="flex items-center gap-3 sm:gap-4 text-zinc-600 dark:text-slate-400 font-medium">
-            <a 
-              href="https://www.facebook.com/AadarshNeupane.69" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="hover:text-zinc-900 dark:hover:text-white transition-colors py-1 touch-manipulation"
-              aria-label="Facebook Profile"
-            >
-              Facebook
-            </a>
-            <span>•</span>
-            <a 
-              href="https://www.instagram.com/aad_rsh11/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="hover:text-zinc-900 dark:hover:text-white transition-colors py-1 touch-manipulation"
-              aria-label="Instagram Profile"
-            >
-              Instagram
-            </a>
-            <span>•</span>
-            <a 
-              href="https://www.linkedin.com/in/aadarsh-neupane-657705418" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="hover:text-zinc-900 dark:hover:text-white transition-colors py-1 touch-manipulation"
-              aria-label="LinkedIn Profile"
-            >
-              LinkedIn
-            </a>
-          </div>
-
-          <button
-            onClick={scrollToTop}
-            aria-label="Scroll to top"
-            className="p-2.5 rounded-lg bg-zinc-200/80 hover:bg-zinc-300 dark:bg-white/5 dark:hover:bg-white/10 text-zinc-800 dark:text-slate-300 hover:text-zinc-950 dark:hover:text-white transition-all border border-zinc-300 dark:border-white/10 active:scale-95 touch-manipulation"
-          >
-            <ArrowUp className="w-4 h-4" />
-          </button>
+        <div>
+          <h3 className="font-mono text-[10px] uppercase tracking-wider text-[#71717a]">
+            Navigate
+          </h3>
+          <ul className="mt-3 space-y-2 text-sm text-[#d4d4d8]">
+            {NAV_ITEMS.map((item) => (
+              <li key={item.id}>
+                <a href={item.href} className="link-u hover:text-white">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
+
+        <div>
+          <h3 className="font-mono text-[10px] uppercase tracking-wider text-[#71717a]">
+            Connect
+          </h3>
+          <ul className="mt-3 space-y-2 text-sm text-[#d4d4d8]">
+            <li>
+              <a href={`mailto:${PROFILE.email}`} className="link-u hover:text-white">
+                Email
+              </a>
+            </li>
+            {SOCIAL_LINKS.map((item) => (
+              <li key={item.name}>
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-u hover:text-white"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h3 className="font-mono text-[10px] uppercase tracking-wider text-[#71717a]">
+            Websites
+          </h3>
+          <ul className="mt-3 space-y-2 text-sm text-[#d4d4d8]">
+            <li>
+              <a
+                href={PROFILE.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-u hover:text-white"
+              >
+                aadarshneupane.com.np
+              </a>
+            </li>
+            <li>
+              <a
+                href={PROFILE.portfolioUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-u hover:text-white"
+              >
+                aadarshneupane.vercel.app
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.suvakrio.com/team/aadarsh-neupane"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-u hover:text-white"
+              >
+                suvakrio.com
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      {/* Interactive Cursor-Illuminated Wordmark */}
+      <div
+        ref={wordmarkRef}
+        onPointerMove={handleWordmarkMove}
+        onPointerLeave={handleWordmarkLeave}
+        aria-hidden="true"
+        className="relative mx-auto max-w-6xl select-none overflow-hidden px-5 pt-4"
+      >
+        <span className="wordmark-text wordmark-outline">AADARSH</span>
+        <span className="wordmark-text wordmark-fill pointer-events-none absolute inset-x-5 bottom-0">
+          AADARSH
+        </span>
+      </div>
+
+      {/* Bottom Copyright Row */}
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 border-t border-[#27272a] px-5 py-5 font-mono text-xs text-[#71717a]">
+        <span>
+          © {year} {PROFILE.name} · {PROFILE.location}
+        </span>
+
+        <a
+          href="#home"
+          className="group inline-flex items-center gap-1.5 text-[#a1a1aa] transition-colors hover:text-[#fafafa]"
+        >
+          <span>Back to top</span>
+          <ArrowUp className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5" />
+        </a>
       </div>
     </footer>
   );
