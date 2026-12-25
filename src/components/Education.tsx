@@ -26,7 +26,7 @@ export const Education: React.FC = () => {
     {
       id: 'everest-college',
       title: 'Student Of Everest',
-      image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyyXDZ04dIOQ_rOHnF5AfXSy3xVKjFE3SLDA&s',
+      image: '/images/everest-college-logo.png',
       imageAlt: 'Everest',
       descriptionHtml: (
         <span>
@@ -86,7 +86,7 @@ export const Education: React.FC = () => {
         <motion.div 
           initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="text-center mb-10 sm:mb-16"
         >
@@ -108,7 +108,7 @@ export const Education: React.FC = () => {
               key={item.id}
               initial={{ opacity: 0, y: 45, scale: 0.96 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: false, amount: 0.15 }}
+              viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.65, delay: index * 0.15, ease: [0.22, 1, 0.36, 1] }}
               whileHover={{ y: -6, transition: { duration: 0.25 } }}
               className="education-card glass-card rounded-2xl overflow-hidden flex flex-col p-5 sm:p-7 group hover:border-zinc-400 dark:hover:border-white/20"
@@ -119,7 +119,7 @@ export const Education: React.FC = () => {
                   src={item.image}
                   alt={item.imageAlt}
                   className="max-h-full max-w-full object-contain rounded-lg transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy"
+                  loading="lazy" decoding="async"
                   onError={(e) => {
                     (e.target as HTMLImageElement).src = '/images/aadarsh-logo.png';
                   }}

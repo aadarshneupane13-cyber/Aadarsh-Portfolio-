@@ -76,20 +76,18 @@ export const Projects: React.FC = () => {
                 aria-selected={isSelected}
                 aria-controls="project-showcase-panel"
                 onClick={() => setActiveIndex(idx)}
-                className={`relative flex items-center gap-2.5 overflow-hidden rounded-xl border p-2.5 text-left transition-all duration-200 ${
-                  isSelected
-                    ? 'border-violet-500/45 bg-[#16161d] text-[#fafafa]'
-                    : 'border-[#27272a] bg-[#0f0f13] text-[#a1a1aa] hover:border-white/15 hover:bg-[#16161d]/70 hover:text-[#fafafa]'
-                }`}
+                className={`relative flex items-center gap-2.5 overflow-hidden rounded-xl border p-2.5 text-left transition-all duration-200 ${isSelected
+                  ? 'border-violet-500/45 bg-[#16161d] text-[#fafafa]'
+                  : 'border-[#27272a] bg-[#0f0f13] text-[#a1a1aa] hover:border-white/15 hover:bg-[#16161d]/70 hover:text-[#fafafa]'
+                  }`}
               >
                 <span className="grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-lg border border-[#27272a] bg-[#09090b] font-mono text-[11px] font-semibold">
                   {item.image ? (
                     <img
                       src={item.image}
                       alt=""
-                      className={`h-full w-full ${
-                        item.imageFit === 'contain' ? 'object-contain p-1' : 'object-cover'
-                      } ${isSelected ? '' : 'opacity-80'}`}
+                      className={`h-full w-full ${item.imageFit === 'contain' ? 'object-contain p-1' : 'object-cover'
+                        } ${isSelected ? '' : 'opacity-80'}`}
                     />
                   ) : (
                     <span className="text-violet-300">{item.shortMark}</span>
@@ -223,11 +221,10 @@ export const Projects: React.FC = () => {
                       <img
                         src={project.image}
                         alt={`${project.name} preview`}
-                        className={`h-full w-full rounded-lg ${
-                          project.imageFit === 'contain'
-                            ? 'max-h-24 object-contain'
-                            : 'object-cover object-center'
-                        }`}
+                        className={`h-full w-full rounded-lg ${project.imageFit === 'contain'
+                          ? 'max-h-24 object-contain'
+                          : 'object-cover object-center'
+                          }`}
                       />
                     ) : (
                       <div className="flex flex-col items-center text-center">

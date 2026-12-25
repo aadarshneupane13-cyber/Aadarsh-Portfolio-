@@ -192,6 +192,21 @@ export const EXPERIENCE_LIST: ExperienceEntry[] = [
       'Event execution',
     ],
   },
+  {
+    id: 'hissan-hackathon-2083',
+    company: '2nd HISSAN District Level Inter School Hackathon-2083',
+    role: 'Volunteer · Higher Institution and Secondary School Association Nepal (HISSAN), Rupandehi',
+    period: '2083 BS (2026)',
+    location: 'Rupandehi, Nepal',
+    current: false,
+    summary:
+      'Supported on-ground coordination and participant operations at the 2nd HISSAN District Level Inter School Hackathon-2083 in Rupandehi.',
+    responsibilities: [
+      'On-ground event and participant coordination',
+      'Supporting hackathon logistics and schedule flow',
+      'Assisting organizing committee and student teams',
+    ],
+  },
 ];
 
 export const EDUCATION_LIST: EducationEntry[] = [
