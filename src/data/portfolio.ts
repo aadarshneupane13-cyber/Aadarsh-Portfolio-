@@ -70,33 +70,12 @@ export interface SkillCategory {
   items: SkillItem[];
 }
 
-export type GalleryCategory =
-  | 'All'
-  | 'Photography'
-  | 'Cinematic Videos'
-  | 'Travel Visuals'
-  | 'Behind the Scenes'
-  | 'Personal Creative Work';
-
-export interface VisualItem {
-  id: string;
-  title: string;
-  category: Exclude<GalleryCategory, 'All'>;
-  location: string;
-  caption: string;
-  image: string;
-  isVideo?: boolean;
-  runtime?: string;
-  layout: 'hero' | 'tall' | 'wide' | 'standard';
-}
-
 export const NAV_ITEMS: NavItem[] = [
   { id: 'home', label: 'Home', href: '#home' },
   { id: 'about', label: 'About', href: '#about' },
   { id: 'experience', label: 'Experience', href: '#experience' },
   { id: 'projects', label: 'Projects', href: '#projects' },
   { id: 'skills', label: 'Skills', href: '#skills' },
-  { id: 'photography', label: 'Photography', href: '#photography' },
   { id: 'contact', label: 'Contact', href: '#contact' },
 ];
 
@@ -445,84 +424,5 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
         note: 'Aligning founders, artists, sponsors, and teams with clarity and intent.',
       },
     ],
-  },
-];
-
-export const GALLERY_CATEGORIES: GalleryCategory[] = [
-  'All',
-  'Photography',
-  'Cinematic Videos',
-  'Travel Visuals',
-  'Behind the Scenes',
-  'Personal Creative Work',
-];
-
-export const VISUAL_GALLERY: VisualItem[] = [
-  {
-    id: 'vis-1',
-    title: 'Open Roads & Machines',
-    category: 'Photography',
-    location: 'Butwal, Nepal',
-    caption: 'On the road with two wheels and clear skies—where most new ideas take shape.',
-    image: '/images/aadarsh-profile.jpg',
-    layout: 'hero',
-  },
-  {
-    id: 'vis-2',
-    title: 'Mustang Horizons',
-    category: 'Travel Visuals',
-    location: 'Mustang, Nepal',
-    caption: 'High-altitude silence, windswept ridges, and shifting shadows across the Himalayan valley.',
-    image: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1400&auto=format&fit=crop',
-    layout: 'wide',
-  },
-  {
-    id: 'vis-3',
-    title: 'Stage Lights & Crowd Energy',
-    category: 'Cinematic Videos',
-    location: 'Live Concert · Nepal',
-    caption: 'Motion reel framing the buildup before curtain call and the roar of a live crowd.',
-    image: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=1200&auto=format&fit=crop',
-    isVideo: true,
-    runtime: '01:45',
-    layout: 'tall',
-  },
-  {
-    id: 'vis-4',
-    title: 'Backstage Soundcheck',
-    category: 'Behind the Scenes',
-    location: 'Event Production',
-    caption: 'Lighting cues, audio consoles, and the focused calm minutes before doors open.',
-    image: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=1200&auto=format&fit=crop',
-    layout: 'standard',
-  },
-  {
-    id: 'vis-5',
-    title: 'Through the Viewfinder',
-    category: 'Personal Creative Work',
-    location: 'Studio & Field',
-    caption: 'Framing perspective, shadow, and motion—treating every frame as a quiet story.',
-    image: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=1200&auto=format&fit=crop',
-    isVideo: true,
-    runtime: '02:10',
-    layout: 'standard',
-  },
-  {
-    id: 'vis-6',
-    title: 'Mountain Pass Asphalt',
-    category: 'Travel Visuals',
-    location: 'Himalayan Foothills',
-    caption: 'Long highway stretches and steep switchbacks captured during golden hour rides.',
-    image: 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?q=80&w=1200&auto=format&fit=crop',
-    layout: 'wide',
-  },
-  {
-    id: 'vis-7',
-    title: 'Golden Hour Frame',
-    category: 'Photography',
-    location: 'Nepal',
-    caption: 'Chasing the last warmth of natural light before twilight settles over the hills.',
-    image: 'https://images.unsplash.com/photo-1518173946687-a4c8a383392e?q=80&w=1200&auto=format&fit=crop',
-    layout: 'standard',
   },
 ];
